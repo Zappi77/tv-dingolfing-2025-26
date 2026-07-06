@@ -603,6 +603,37 @@ const playerProfileUrls = {
 
 const gameSummaries = {};
 
+const matchArticleTitles = {
+  3001: "Missglückter Saisonstart",
+  3028: "Heimpremiere gegen Düsseldorf",
+  3105: "Erster Sieg in eigenen vier Wänden",
+  3031: "Volleys feiern turbulenten Erfolg",
+  3019: "Ungefährdeter 3:0-Heimsieg der ESA Grimma",
+  3042: "Heimniederlage gegen starke Gäste",
+  3049: "Endlich die ersten drei Heimspielpunkte",
+  3195: "Dresden feiert eindrucksvolles Comeback",
+  3056: "Eine klare Sache für die Roten Raben",
+  3070: "Zweiter Sieg im sechsten Heimspiel",
+  3161: "Längste Auswärtsfahrt ohne Sieg",
+  3061: "Längste Auswärtsfahrt ohne Sieg",
+  3085: "Köln setzt sich knapp gegen Dingos durch",
+  3073: "Glatte Derby-Niederlage",
+  3084: "Heimniederlage zum Jahresabschluss",
+  3092: "Heimniederlage zum Jahresauftakt",
+  3209: "VCO Dresden gewinnt 3:1 bei den Dingos",
+  3110: "Zwei Heimniederlagen am Wochenende",
+  3133: "VfL Oythe wird der Favoritenrolle gerecht",
+  3119: "Auswärts-Wochenende ohne Punktgewinn",
+  3122: "Heimsieg gegen Leverkusen",
+  3140: "Sehr wichtige Auswärtspunkte",
+  3152: "BBSC bringt drei Satzgewinne mit",
+  3147: "Gute Leistung beim Tabellenführer",
+  3164: "Derby-Niederlage gegen Straubing",
+  3175: "Historischer Abschluss: TVP siegt im Derby",
+  3014: "Heimsieg ohne Nutzen",
+  3176: "Umkämpftes Saisonfinale"
+};
+
 const games = [
   {
     "number": 3001,

@@ -191,14 +191,23 @@ function renderCards(filter = "all") {
       });
 
       const detailUrl = `https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=${game.matchId}`;
-      const statsUrl = game.statsUrl || `https://live.volleyball-bundesliga.de/2025-26/Women/${game.number}.pdf`;
+      const officialReportUrl = game.statsUrl;
+      const statsUrl = `https://live.volleyball-bundesliga.de/2025-26/Women/${game.number}.pdf`;
       node.querySelector(".detail-link").href = detailUrl;
+      node.querySelector(".official-report-link").href = officialReportUrl;
       node.querySelector(".stats-link").href = statsUrl;
 
-      const articleLink = node.querySelector(".article-link");
+      const articleLinks = node.querySelector(".article-links");
       if (game.articleUrl) {
+        const articleLink = document.createElement("a");
+        articleLink.className = "article-chip";
         articleLink.href = game.articleUrl;
-        articleLink.classList.remove("disabled");
+        articleLink.target = "_blank";
+        articleLink.rel = "noreferrer";
+        articleLink.textContent = matchArticleTitles?.[game.number] || "VBL-Artikel zum Spiel";
+        articleLinks.append(articleLink);
+      } else {
+        articleLinks.closest(".articles-row").classList.add("is-empty");
       }
 
       const videoLink = node.querySelector(".video-link");
