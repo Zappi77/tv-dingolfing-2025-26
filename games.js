@@ -603,35 +603,366 @@ const playerProfileUrls = {
 
 const gameSummaries = {};
 
-const matchArticleTitles = {
-  3001: "Missglückter Saisonstart",
-  3028: "Heimpremiere gegen Düsseldorf",
-  3105: "Erster Sieg in eigenen vier Wänden",
-  3031: "Volleys feiern turbulenten Erfolg",
-  3019: "Ungefährdeter 3:0-Heimsieg der ESA Grimma",
-  3042: "Heimniederlage gegen starke Gäste",
-  3049: "Endlich die ersten drei Heimspielpunkte",
-  3195: "Dresden feiert eindrucksvolles Comeback",
-  3056: "Eine klare Sache für die Roten Raben",
-  3070: "Zweiter Sieg im sechsten Heimspiel",
-  3161: "Längste Auswärtsfahrt ohne Sieg",
-  3061: "Längste Auswärtsfahrt ohne Sieg",
-  3085: "Köln setzt sich knapp gegen Dingos durch",
-  3073: "Glatte Derby-Niederlage",
-  3084: "Heimniederlage zum Jahresabschluss",
-  3092: "Heimniederlage zum Jahresauftakt",
-  3209: "VCO Dresden gewinnt 3:1 bei den Dingos",
-  3110: "Zwei Heimniederlagen am Wochenende",
-  3133: "VfL Oythe wird der Favoritenrolle gerecht",
-  3119: "Auswärts-Wochenende ohne Punktgewinn",
-  3122: "Heimsieg gegen Leverkusen",
-  3140: "Sehr wichtige Auswärtspunkte",
-  3152: "BBSC bringt drei Satzgewinne mit",
-  3147: "Gute Leistung beim Tabellenführer",
-  3164: "Derby-Niederlage gegen Straubing",
-  3175: "Historischer Abschluss: TVP siegt im Derby",
-  3014: "Heimsieg ohne Nutzen",
-  3176: "Umkämpftes Saisonfinale"
+const matchArticles = {
+  "3019": [
+    {
+      "title": "Ungefährdeter 3:0 Heimsieg der ESA Grimma",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778897988"
+    },
+    {
+      "title": "Weiterhin kein Auswärtssieg",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778890085"
+    },
+    {
+      "title": "ESA VOLLEYS empfangen die DINGO’s",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778862929"
+    },
+    {
+      "title": "Hohe Auswärtshürde",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778825289"
+    }
+  ],
+  "3028": [
+    {
+      "title": "Heimpremiere gegen Düsseldorf",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778598774"
+    }
+  ],
+  "3176": [
+    {
+      "title": "Arbeitssieg zum Saisonabschluss",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781376088"
+    },
+    {
+      "title": "Umkämpftes Saisonfinale",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781373494"
+    },
+    {
+      "title": "Wiedergutmachung und Platz 6",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781358982"
+    },
+    {
+      "title": "Saisonfinale mit Heimspiel",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781324852"
+    }
+  ],
+  "3152": [
+    {
+      "title": "BBSC bringt drei Satzgewinne mit",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780574888"
+    },
+    {
+      "title": "Zwei wichtige Heimspiele am Wochenende",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780497134"
+    }
+  ],
+  "3073": [
+    {
+      "title": "Glatte Derby-Niederlage",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779713818"
+    },
+    {
+      "title": "Straubing landet einen überzeugenden Sieg",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779697337"
+    },
+    {
+      "title": "Derby dahoam gegen Dingolfing",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779667473"
+    },
+    {
+      "title": "Niederbayern-Derby in Straubing",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779640489"
+    }
+  ],
+  "3049": [
+    {
+      "title": "Endlich die ersten drei Heimspielpunkte",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779270360"
+    },
+    {
+      "title": "Doppel-Heimspieltag in Markkleeberg",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779229456"
+    },
+    {
+      "title": "Dingos auf Sachsen-Tour",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779207886"
+    }
+  ],
+  "3001": [
+    {
+      "title": "Missglückter Saisonstart",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778417101"
+    },
+    {
+      "title": "TVW startet mit 3:0 Sieg in die neue Liga",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778416831"
+    },
+    {
+      "title": "TVW Frauen legen daheim los",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778393480"
+    },
+    {
+      "title": "Saisonstart in Waldgirmes",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778360474"
+    }
+  ],
+  "3092": [
+    {
+      "title": "Heimniederlage zum Jahresauftakt",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780025208"
+    },
+    {
+      "title": "Heimspiel zum Jahresauftakt",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779968104"
+    }
+  ],
+  "3061": [
+    {
+      "title": "Längste Auswärtsfahrt ohne Sieg",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779500625"
+    },
+    {
+      "title": "Erster Saisonsieg für den BBSC Berlin",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779493535"
+    },
+    {
+      "title": "BBSC begrüßt Gäste aus Niederbayern",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779427165"
+    }
+  ],
+  "3195": [
+    {
+      "title": "Dresden feiert eindrucksvolles Comeback",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779294855"
+    },
+    {
+      "title": "Nur ein Punkt aus Sachsen mitgenommen",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779286009"
+    }
+  ],
+  "3042": [
+    {
+      "title": "Heimniederlage gegen starke Gäste",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779019243"
+    }
+  ],
+  "3133": [
+    {
+      "title": "VfL Oythe wird der Favoritenrolle gerecht",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780281538"
+    },
+    {
+      "title": "Letztes Doppel-Auswärts-Wochenende",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780241050"
+    },
+    {
+      "title": "VfL Oythe empfängt TV Dingolfing",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780224462"
+    }
+  ],
+  "3175": [
+    {
+      "title": "Historischer Abschluss: TVP siegt im Derby",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781325106"
+    },
+    {
+      "title": "Wichtiges Heimspiel und bayerisches Derby",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781251857"
+    },
+    {
+      "title": "Letztes Heimspiel: Derby-Time!",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781251252"
+    }
+  ],
+  "3140": [
+    {
+      "title": "Sieg und Niederlage am Wochenende",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780579148"
+    },
+    {
+      "title": "Sehr wichtige Auswärtspunkte",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780568801"
+    },
+    {
+      "title": "Schon wieder geht‘s nach Bayern",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780531972"
+    }
+  ],
+  "3084": [
+    {
+      "title": "Heimniederlage zum Jahresabschluss",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779813567"
+    },
+    {
+      "title": "Bayerisches Derby zum Jahresabschluss",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779740839"
+    }
+  ],
+  "3147": [
+    {
+      "title": "Gute Leistung beim Tabellenführer",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780737139"
+    },
+    {
+      "title": "Rote Raben zu Hause weiter ungeschlagen",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780735561"
+    },
+    {
+      "title": "Die Weste soll weiß bleiben",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780719552"
+    },
+    {
+      "title": "Zum Derby nach Vilsbiburg",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780655346"
+    }
+  ],
+  "3031": [
+    {
+      "title": "Volleys feiern turbulenten Erfolg",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778802052"
+    },
+    {
+      "title": "Zwei Fünf-Satz-Niederlagen",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778798668"
+    },
+    {
+      "title": "Leverkusen will starken Start ausbauen",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778766502"
+    }
+  ],
+  "3161": [
+    {
+      "title": "Revanche für eine Niederlage",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779451458"
+    },
+    {
+      "title": "Weiteste Auswärtsfahrt der Saison",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779431638"
+    }
+  ],
+  "3209": [
+    {
+      "title": "VCO Dresden gewinnt 3:1 bei den Dingos Din",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780216585"
+    },
+    {
+      "title": "Zwei Heimniederlagen am Wochenende",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780210495"
+    },
+    {
+      "title": "Doppel-Heimspiel-Wochenende",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780144260"
+    }
+  ],
+  "3056": [
+    {
+      "title": "Eine klare Sache für die Roten Raben",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779372616"
+    },
+    {
+      "title": "Heimspiele gegen Vilsbiburg und Stralsund",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779312162"
+    }
+  ],
+  "3105": [
+    {
+      "title": "Erster Sieg in eigenen vier Wänden",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778803506"
+    },
+    {
+      "title": "kleiner Kader aber hoffnungsvolle Hilfe",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778747737"
+    },
+    {
+      "title": "In Hörde und Leverkusen",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=778722603"
+    }
+  ],
+  "3014": [
+    {
+      "title": "Der letzte Pfiff",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781315138"
+    },
+    {
+      "title": "Heimsieg ohne Nutzen",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781303775"
+    }
+  ],
+  "3085": [
+    {
+      "title": "Köln setzt sich knapp gegen Dingos durch",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779611676"
+    },
+    {
+      "title": "Knappe Niederlage in Köln",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779606381"
+    },
+    {
+      "title": "Unberechenbarkeit beim Duell mit dem TVD",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779561417"
+    },
+    {
+      "title": "Mit Zuversicht nach Köln",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779516460"
+    }
+  ],
+  "3110": [],
+  "3122": [
+    {
+      "title": "Heimsieg gegen Leverkusen",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780423094"
+    },
+    {
+      "title": "Volleys spüren hohe Qualität der Rivalen",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780361782"
+    },
+    {
+      "title": "Bayer Volleys Leverkusen zu Gast",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780323354"
+    }
+  ],
+  "3119": [
+    {
+      "title": "Auswärts-Wochenende ohne Punktgewinn",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=780298858"
+    }
+  ],
+  "3070": [
+    {
+      "title": "Zweiter Sieg im sechsten Heimspiel",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779499579"
+    },
+    {
+      "title": "Enttäuschung nach dem Spiel",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779408690"
+    },
+    {
+      "title": "Sieg und Niederlage am Wochenende",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779391962"
+    },
+    {
+      "title": "Doppelt in Bayern gefordert",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=779337365"
+    }
+  ],
+  "3164": [
+    {
+      "title": "Derby-Niederlage gegen Straubing",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781158864"
+    },
+    {
+      "title": "3:0-Derbysieg in Dingolfing!",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781157134"
+    },
+    {
+      "title": "Niederbayernderby in Dingolfing",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781129726"
+    },
+    {
+      "title": "Niederbayern-Derby gegen Straubing",
+      "url": "https://www.volleyball-bundesliga.de/popup/article/fullArticle.xhtml?articleId=781060558"
+    }
+  ]
 };
 
 const games = [

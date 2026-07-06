@@ -157,7 +157,7 @@ Die Teamlogos, Spieldetails, Statistik-PDFs, Spielartikel und YouTube-Videos wer
 ### 05.07.2026
 
 - offiziellen SAMS-Spielbericht und VBL-Spielstatistik je Spiel getrennt verlinkt
-- VBL-Spielstatistiken nach dem Schema `https://live.volleyball-bundesliga.de/2025-26/Women/[SPIELNUMMER].pdf` für alle 28 Spiele ergänzt
+- VBL-Spielstatistiken nach dem Schema `https://live.volleyball-bundesliga.de/2025-26/Women/[SPIELNUMMER].pdf` ergänzt; 24 PDFs sind erreichbar, vier werden als nicht verfügbar gekennzeichnet
 - VBL-Spielartikel aus den Spieldetails mit aussagekräftigen Titeln verlinkt
 - Kurzberichte für alle 28 Partien auf jeweils drei Sätze geprüft
 - Footer mit Copyright, Impressum und Datenschutz ergänzt

@@ -14,6 +14,7 @@ const template = document.querySelector("#game-card-template");
 const filterButtons = document.querySelectorAll(".filter-button");
 
 const focusTeam = "TV Dingolfing";
+const unavailableStatistics = new Set([3019, 3119, 3164, 3209]);
 
 function isFocusTeamWin(game) {
   const [homeSets, awaySets] = game.score.split(":").map(Number);
@@ -195,18 +196,30 @@ function renderCards(filter = "all") {
       const statsUrl = `https://live.volleyball-bundesliga.de/2025-26/Women/${game.number}.pdf`;
       node.querySelector(".detail-link").href = detailUrl;
       node.querySelector(".official-report-link").href = officialReportUrl;
-      node.querySelector(".stats-link").href = statsUrl;
+      const statsLink = node.querySelector(".stats-link");
+      if (unavailableStatistics.has(game.number)) {
+        statsLink.removeAttribute("href");
+        statsLink.classList.add("disabled");
+        statsLink.textContent = "Spielstatistik nicht verfügbar";
+      } else {
+        statsLink.href = statsUrl;
+      }
 
       const articleLinks = node.querySelector(".article-links");
-      if (game.articleUrl) {
+      const articles = [...(matchArticles?.[game.number] || [])];
+      if (game.articleUrl && !articles.some(article => article.url === game.articleUrl)) {
+        articles.push({ title: "VBL-Artikel zum Spiel", url: game.articleUrl });
+      }
+      articles.forEach(article => {
         const articleLink = document.createElement("a");
         articleLink.className = "article-chip";
-        articleLink.href = game.articleUrl;
+        articleLink.href = article.url;
         articleLink.target = "_blank";
         articleLink.rel = "noreferrer";
-        articleLink.textContent = matchArticleTitles?.[game.number] || "VBL-Artikel zum Spiel";
+        articleLink.textContent = article.title;
         articleLinks.append(articleLink);
-      } else {
+      });
+      if (articles.length === 0) {
         articleLinks.closest(".articles-row").classList.add("is-empty");
       }
 
