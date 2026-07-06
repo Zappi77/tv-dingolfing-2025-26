@@ -14,6 +14,7 @@ const template = document.querySelector("#game-card-template");
 const filterButtons = document.querySelectorAll(".filter-button");
 
 const focusTeam = "TV Dingolfing";
+const unavailableStatistics = new Set([3019, 3119, 3164, 3209]);
 
 function isFocusTeamWin(game) {
   const [homeSets, awaySets] = game.score.split(":").map(Number);
@@ -191,14 +192,35 @@ function renderCards(filter = "all") {
       });
 
       const detailUrl = `https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=${game.matchId}`;
-      const statsUrl = game.statsUrl || `https://live.volleyball-bundesliga.de/2025-26/Women/${game.number}.pdf`;
+      const officialReportUrl = game.statsUrl;
+      const statsUrl = `https://live.volleyball-bundesliga.de/2025-26/Women/${game.number}.pdf`;
       node.querySelector(".detail-link").href = detailUrl;
-      node.querySelector(".stats-link").href = statsUrl;
+      node.querySelector(".official-report-link").href = officialReportUrl;
+      const statsLink = node.querySelector(".stats-link");
+      if (unavailableStatistics.has(game.number)) {
+        statsLink.removeAttribute("href");
+        statsLink.classList.add("disabled");
+        statsLink.textContent = "Spielstatistik nicht verfügbar";
+      } else {
+        statsLink.href = statsUrl;
+      }
 
-      const articleLink = node.querySelector(".article-link");
-      if (game.articleUrl) {
-        articleLink.href = game.articleUrl;
-        articleLink.classList.remove("disabled");
+      const articleLinks = node.querySelector(".article-links");
+      const articles = [...(matchArticles?.[game.number] || [])];
+      if (game.articleUrl && !articles.some(article => article.url === game.articleUrl)) {
+        articles.push({ title: "VBL-Artikel zum Spiel", url: game.articleUrl });
+      }
+      articles.forEach(article => {
+        const articleLink = document.createElement("a");
+        articleLink.className = "article-chip";
+        articleLink.href = article.url;
+        articleLink.target = "_blank";
+        articleLink.rel = "noreferrer";
+        articleLink.textContent = article.title;
+        articleLinks.append(articleLink);
+      });
+      if (articles.length === 0) {
+        articleLinks.closest(".articles-row").classList.add("is-empty");
       }
 
       const videoLink = node.querySelector(".video-link");

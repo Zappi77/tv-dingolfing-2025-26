@@ -13,13 +13,13 @@ Die Seite enthält:
 - Teamlogos und Links zu Teamseiten
 - MVPs mit Spielerinnenlinks
 - Kurzberichte aus VBL-Spielartikeln bzw. neutralen Spieldaten
-- Links zu Spieldetails, Statistik-PDF, Spielartikeln und YouTube-Video
+- getrennte Links zu Spieldetails, offiziellem SAMS-Spielbericht, VBL-Spielstatistik, Spielartikeln und YouTube-Video
 - Punkteverlauf als Kreis-Kette
 - Tabellenverlauf und Abschlusstabellen
 - Kreuztabelle
 - Saisonbilanz
 - Dingolfinger MVP-Auswertung
-- bekannte YouTube-Direktlinks sowie Suchlinks als Platzhalter fuer spaeter nachzutragende Direktvideos
+- YouTube-Direktlinks für alle 28 Spiele
 
 ## Dateien
 
@@ -134,7 +134,7 @@ git push
 
 ## Hinweise
 
-Die Teamlogos, Spieldetails, Statistik-PDFs, Spielartikel und YouTube-Videos werden extern verlinkt. Bildergalerien sind derzeit nicht hinterlegt.
+Die Teamlogos, Spieldetails, Statistik-PDFs, Spielartikel und YouTube-Videos werden extern verlinkt. Bildergalerien sind derzeit nicht hinterlegt. Im Footer verweisen Impressum und Datenschutz auf die entsprechenden Seiten von knud-zabrocki.de.
 
 ## Änderungshistorie
 
@@ -153,3 +153,12 @@ Die Teamlogos, Spieldetails, Statistik-PDFs, Spielartikel und YouTube-Videos wer
 - Bildergalerie-Links vorerst nicht hinterlegt
 - Punkteverlauf, Tabellenverlauf, Abschlusstabellen, Kreuztabelle und Saisonbilanz angepasst
 - externen Linkcheck fuer 114 eindeutige VBL-/SAMS-/Logo-/Teamlinks durchgeführt
+
+### 05.07.2026
+
+- offiziellen SAMS-Spielbericht und VBL-Spielstatistik je Spiel getrennt verlinkt
+- VBL-Spielstatistiken nach dem Schema `https://live.volleyball-bundesliga.de/2025-26/Women/[SPIELNUMMER].pdf` ergänzt; 24 PDFs sind erreichbar, vier werden als nicht verfügbar gekennzeichnet
+- VBL-Spielartikel aus den Spieldetails mit aussagekräftigen Titeln verlinkt
+- Kurzberichte für alle 28 Partien auf jeweils drei Sätze geprüft
+- Footer mit Copyright, Impressum und Datenschutz ergänzt
+- Datei- und Teambenennungen geprüft
